@@ -9,10 +9,10 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # Currently available options are "default", "air"
-title                    : "Home"
+title                    : "Subhajit Bag"
 title_separator          : "-"
 name                     : &name "Subhajit Bag"
-description              : &description "Machine Learning | Data Science | Georgia Tech | Graph"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Machine Learning, Computer Vision & Reliable Data Systems | Georgia Tech"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : "https://shuvo-iitkgp.github.io" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -26,7 +26,7 @@ author:
   avatar           : "profile.png"
   name             : "Subhajit Bag"
   pronouns         : # example: "she/her"  
-  bio              : "MS Analytics @ Georgia Tech | Ex-American Express | IIT KGP Grad | Machine Learning"
+  bio              : "M.S. CS @ Georgia Tech | D2I Lab | Former Zoox intern | Machine Learning"
   location         : "Atlanta, GA, USA"
   employer         : "Georgia Institute of Technology"
   uri              : "https://shuvo-iitkgp.github.io"
