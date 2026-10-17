@@ -1,14 +1,23 @@
-# Subhajit Bag – Academic Portfolio
+# Subhajit Bag — academic portfolio
 
-Welcome to my academic portfolio website, hosted on GitHub Pages: [https://shuvo-iitkgp.github.io](https://shuvo-iitkgp.github.io/)
+Source for [shuvo-iitkgp.github.io](https://shuvo-iitkgp.github.io), a Jekyll-based portfolio focused on applied machine learning, multimodal retrieval, and AI evaluation.
 
-This repository contains all the source files for my personal academic website, built using **Jekyll** and the **AcademicPages template**.
+## Current focus
 
----
+I am an M.S. Computer Science student at Georgia Tech (Aug 2025–May 2027). Current work includes an auditable spatio-temporal video-querying pipeline that compiles natural-language requests into predicates over detections, tracks, motion features, and CLIP embeddings.
 
-## About Me
+The site also documents prior work in agent evaluation, retrieval-augmented generation, scalable Data Shapley workflows, and interpretable ML.
 
-I am a graduate student at **Georgia Institute of Technology**, pursuing a Master's in Analytics (expected Dec 2026), with research interests in **Machine Learning, Interpretable AI, Graph Machine Learning, and Data Science**.  
+## Local development
 
-Previously, I completed my **B.Tech in Chemical Engineering with Minor in Mathematics** from **IIT Kharagpur** and have research experience through internships at **IIM Ahmedabad** and **Truminds**. I also worked as a **Analyst in AI Research at American Express**.
+Install the Ruby dependencies listed in the Gemfile, then run:
 
+    bundle exec jekyll serve
+
+The generated site is served locally at the address printed by Jekyll. The canonical academic CV is available at files/Subhajit_Bag_Resume_oct26.pdf.
+
+## Content standards
+
+- Keep dates, affiliations, and metrics aligned with the current CV or a linked primary source.
+- Distinguish implementation validation from task-quality evaluation.
+- Do not publish placeholder links, template talks, teaching entries, or sample PDFs as portfolio content.

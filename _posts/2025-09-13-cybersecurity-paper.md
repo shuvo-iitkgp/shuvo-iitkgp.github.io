@@ -1,25 +1,25 @@
 ---
-title: 'Enhancing Cybersecurity Risk Assessment using Temporal Knowledge Graphs'
-date: 2025-09-13
-permalink: /posts/2025/10/cybersecurity-dss/
+title: 'Explainable Cybersecurity Risk Assessment with Temporal Events'
+date: 2025-11-01
+permalink: /posts/2025/11/cybersecurity-dss/
 tags:
   - Research
   - Decision Support Systems
-  - Knowledge Graphs
+  - Explainable AI
 ---
 
-My recent publication in *Decision Support Systems (Elsevier, 2025)* focuses on **temporal knowledge graph-based explainable DSS** for cybersecurity.
+This *Decision Support Systems* paper studies cybersecurity risk assessment when the timing of events is part of the signal. The study uses time-stamped event data from 190 companies and evaluates the approach across four benchmark datasets.
 
-We created a dataset of cybersecurity policies from 190 global firms and built a **temporal knowledge graph** to capture entity relations over time. The model then used attention-based mechanisms to classify policy vulnerabilities.
+### Method
 
-Highlights:
-- Introduced the first **temporal cybersecurity policy dataset**.
-- Automated attention unit selection for interpretability.
-- Developed an explainable DSS that identifies and explains vulnerabilities.
+The model uses **X-FAMHA**, a factor-analysis-based mechanism for allocating attention heads, to focus the architecture on the most informative factors. Attention visualizations and Shapley-based analyses are used as post-hoc interpretation tools for the model's decisions.
 
+### Results and scope
 
-Link to the paper: [DOI](https://www.sciencedirect.com/science/article/abs/pii/S0167923625001277)
-Youtube video: Coming Soon(#)
+The paper reports an F1 score of **87.78%** in its experimental setting, along with ablations, runtime analysis, robustness checks, and statistical tests. That result supports the proposed method on the datasets studied; it is not a claim that the system will identify every vulnerability or transfer unchanged to a new organization's security environment.
+
+[Read the paper](https://doi.org/10.1016/j.dss.2025.114526)
 
 ### Why it matters
-Modern enterprises face evolving threats. Our framework doesn’t just flag a risky policy — it explains **which rule** and **why** it’s risky, helping companies improve their cybersecurity posture proactively.
+
+Risk-assessment systems are more useful when practitioners can examine both a score and the signals that influenced it. The work treats interpretability as decision support for review, not as a substitute for security expertise or deployment-specific validation.

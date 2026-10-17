@@ -1,5 +1,5 @@
 ---
-title: 'What is Data Shapley? Measuring the True Value of Data'
+title: 'Data Shapley: Valuing Training Examples Without Confusing Feature Attribution'
 date: 2025-10-15
 permalink: /posts/2025/10/data-shapley/
 tags:
@@ -8,17 +8,19 @@ tags:
   - Machine Learning
 ---
 
-We often focus on model architectures — but what if the most valuable part of your ML system is your *data*?  
-**Data Shapley** assigns a contribution score to each training point, measuring its impact on model performance.
+**Data Shapley** asks a data-centric question: how much does each *training example* contribute to a model's utility on a validation objective? In principle, a point's value is its average marginal contribution across subsets of the training set. Computing that quantity exactly requires retraining over many subsets, so practical systems use validation-based approximations and carefully chosen sampling or acceleration strategies.
 
-In my ongoing project, I use **TreeExplainer** and **validation-based importance computation** to approximate Shapley values efficiently.
+### Two different Shapley questions
 
----
+| Method | Unit being valued | Question answered |
+| --- | --- | --- |
+| Data Shapley | Training examples | Which examples most improve the chosen validation utility? |
+| TreeExplainer | Input features of a fitted tree model | Which features contributed to this prediction? |
 
-### Why it matters
-Knowing which data points help or hurt your model allows:
-- Smarter dataset curation
-- Better fairness and robustness
-- Insights into *which samples actually matter*
+TreeExplainer is therefore **not** an estimator of training-example Data Shapley values. It can be a complementary diagnostic when examining a prediction from a tree model, but it answers a different question and is not part of the training-example valuation process described here.
 
-Imagine debugging a biased model not by tweaking hyperparameters — but by identifying the “toxic” data points.
+### Why training-example values matter
+
+When the utility is defined explicitly, data values can guide dataset curation, identify examples worth auditing, and prioritize expensive labeling or retraining work. They should not be treated as timeless scores: the result depends on the model, the validation metric, the data distribution, and the approximation budget.
+
+The practical goal is not to assign a mystical property to each row. It is to make evidence-based choices about which data to retain, investigate, or collect next.

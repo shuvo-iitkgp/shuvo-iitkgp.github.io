@@ -1,59 +1,85 @@
 ---
 layout: archive
-title: "CV"
+title: "Academic CV"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
-Education
-======
-* **M.S. in Computer Science**, Georgia Institute of Technology, 2025–2027<br>
-  Specialization: Computational Perception and Robotics.<br>
-  Coursework includes Machine Learning, Deep Reinforcement Learning, Computer Vision, Graduate Algorithms, Probabilistic Graphical Models, Machine Learning with Graphs, and Computational Statistics.
-* **B.Tech in Chemical Engineering with Minor in Mathematics**, IIT Kharagpur, 2019–2023
 
-Research & Work Experience
-======
-* **Graduate Researcher** | **Georgia Tech, D2I Lab**, Aug 2026–Present<br>
-  Advisor: Prof. Kexin Rong.
-  * Researching robust spatio-temporal querying over perception-derived video data.
-  * Exploring detection and tracking pipelines, visual embeddings, trajectory representations, and natural-language interfaces.
-  * Studying the effect of noisy perception outputs on downstream video queries.
+<div class="cv-download">
+  <a class="btn btn--primary" href="{{ '/files/Subhajit_Bag_Resume_oct26.pdf' | relative_url }}" download>Download the academic CV (PDF)</a>
+  <p>This PDF is the current, printable version of my CV (updated October 2026).</p>
+</div>
 
-* **Data Science Intern** | **Zoox**, May–Aug 2026
-  * Worked on autonomous-vehicle data pipelines, data integrity monitoring, and knowledge-based systems.
-  * Evaluated and improved an internal knowledge-base agent.
-  * Contributed tooling for large-scale AV data workflows.
+## Summary
 
-* **Analyst — AI Research** | **American Express**, Jun 2023–Jul 2025
-  * Built an LLM-powered insight generation engine to automate case studies.
-  * Focused on Data Shapley and model explainability for real-world datasets.
+Applied machine-learning practitioner working on generative AI, retrieval, and evaluation. My current work focuses on auditable multimodal video querying: translating natural-language requests into inspectable predicates over detections, tracks, motion features, and visual embeddings.
 
-* **Research Intern** | **IIM Ahmedabad**, Summer 2022<br>
-  Advisor: Prof. Indranil Bose. Cybersecurity policy assessment using temporal knowledge graphs.
+## Education
 
-* **Research Intern** | **IIM Ranchi**, Summer 2022<br>
-  Advisor: Prof. Sobhan Sarkar. Manifold learning and traffic safety analytics.
+- **M.S. in Computer Science**, Georgia Institute of Technology, Aug 2025–May 2027<br>
+  GPA: 4.0 / 4.0
+- **B.Tech. in Chemical Engineering; Minor in Mathematics and Computing**, Indian Institute of Technology Kharagpur, Jun 2019–May 2023<br>
+  CGPA: 8.83 / 10
 
-* **Data Science Intern** | **Truminds Software Systems**, Summer 2021
-  * Built interpretable models to investigate server tunnel-down events.
+## Experience
 
-Research & Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+### Agentic AI Intern — Zoox
 
-Projects
-======
-  <ul>{% for post in site.portfolio reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+*May–Aug 2026 · Foster City, CA*
 
-Skills
-======
-* **Programming & Tools:** Python, PyTorch, CUDA, SQL, Git, Jupyter, Pandas<br>
-* **Machine Learning & AI:** Interpretable ML, Graph ML, Deep Learning, Convex Optimization<br>
-* **Data Analysis & Visualization:** Data Shapley, Tableau, Matplotlib, Seaborn<br>
-* **Other:** Research writing, Academic presentation, Version control, Collaboration in Git/GitHub
+- Developed an agentic knowledge-base framework for CAD workflows, document retrieval, and LLM tool calling into SAP systems.
+- Built an 84-question benchmark across five evaluation dimensions; fully correct and source-grounded responses improved from 50/84 (59.5%) to 62/84 (73.8%).
+- Applied LoRA/QLoRA to more than 500 Confluence documents and packaged evaluation workflows with Kubernetes, regression testing, and experiment tracking.
+
+### Analyst, AI Labs / Global Decision Science — American Express
+
+*Jun 2023–Jul 2025 · Gurugram, India*
+
+- Built RAG and agentic-assistant prototypes for business workflows.
+- Contributed model-evaluation and governance processes supporting more than 290 teams, reducing validation turnaround by 30%.
+- Implemented CUDA-accelerated Data Shapley workflows for more than one million samples, reducing compute cost by 50%.
+- Developed distributed training and hyperparameter-optimization workflows that improved Gini by 1–2% and reduced training complexity by 30%.
+
+### Software Engineering Intern — Truminds Software Systems
+
+*May–Jul 2022 · Bengaluru, India*
+
+- Built telemetry and low-latency inference workflows over more than 1 TB/day.
+- Reduced a server tunnel-down diagnosis workflow from minutes to under two seconds, cutting diagnosis time by more than 95%.
+
+## Current research
+
+### WayPoint — Multimodal Video Retrieval and Query Engine
+
+*Aug 2026–Present*
+
+- Translate natural-language requests into structured, spatio-temporal specifications over detected and tracked objects.
+- Use normalized 512-dimensional CLIP embeddings over object crops alongside semantic appearance, motion, proximity, and temporal predicates.
+- Validate embedding determinism, cache behavior, and sensitivity to thresholds, crop context, and tracking errors. See the [research case study]({{ '/portfolio/video-querying/' | relative_url }}) for implementation and evaluation scope.
+
+### Data4Good — LLM Factuality Evaluation System
+
+*Oct 2025–Jan 2026 · Team lead*
+
+- Led a first-place Data4Good US East regional team (1st of 1,016) developing an NLI-, retrieval-, and human/LLM-adjudication pipeline for educational-answer factuality.
+- Achieved 95% balanced accuracy on held-out evaluation data.
+
+## Skills
+
+- **Programming and ML:** Python, PyTorch, CUDA, SQL, scikit-learn, distributed training, hyperparameter optimization
+- **Generative AI and retrieval:** RAG, LLM evaluation, agentic workflows, LoRA/QLoRA, CLIP embeddings
+- **Systems and data:** Kubernetes, Git, experiment tracking, data pipelines, model governance
+
+## Publications
+
+<ul>{% for post in site.publications reversed %}
+  {% include archive-single-cv.html %}
+{% endfor %}</ul>
+
+## Projects and hackathons
+
+<ul>{% for post in site.portfolio reversed %}
+  {% include archive-single-cv.html %}
+{% endfor %}</ul>

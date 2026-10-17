@@ -1,6 +1,6 @@
 ---
 title: "Data4Good 2025 | Building Trust in Educational AI through Factuality Verification"
-excerpt: "Built an ensemble factuality-verification pipeline for educational AI responses, achieving **99.03% balanced accuracy** on a held-out competition test set.<br/>Aligned with **UN SDG 4** through safer and more trustworthy AI-assisted learning."
+excerpt: "Built an ensemble factuality-verification pipeline for educational AI responses, achieving **95% balanced accuracy** on held-out evaluation.<br/>Aligned with **UN SDG 4** through safer and more trustworthy AI-assisted learning."
 collection: hackathons
 ---
 
@@ -63,9 +63,8 @@ Key insight: retrieval improves performance only when integrated consistently in
 
 ## Results
 
-- **99.03% balanced accuracy** on the held-out competition test set
-- Strong contradiction detection with low disagreement rate between models
-- Disagreement cases were rare (~1.3%) and mostly factual-vs-contradiction polarity flips
+- **95% balanced accuracy** on held-out evaluation
+- The ensemble supports selective review of cases where its components disagree
 
 These results indicate high reliability for gating educational AI responses before they reach learners.
 

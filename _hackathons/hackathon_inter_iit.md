@@ -21,7 +21,3 @@ We achieved **1st position out of 48 teams**.
 
 ## Tech Stack
 Python · scikit-learn · Pandas · Matplotlib · NumPy  
-
-## Links
-- [Event Page](#) *(add link if available)*  
-- [GitHub Repository](#) *(optional)*  

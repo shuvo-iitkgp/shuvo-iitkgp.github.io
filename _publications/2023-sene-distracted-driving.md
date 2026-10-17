@@ -1,21 +1,34 @@
 ---
-title: "SENE: A novel manifold learning approach for distracted driving analysis with spatio-temporal and driver praxeological features"
+title: "SENE: A Novel Manifold Learning Approach for Distracted-Driving Analysis with Spatio-Temporal and Driver Praxeological Features"
 category: manuscripts
 authors: "Subhajit Bag, Rahul Golder, Sobhan Sarkar, Saptashwa Maity"
-venue: 'Engineering Applications of Artificial Intelligence'
+venue: "Engineering Applications of Artificial Intelligence"
 journal: "Engineering Applications of Artificial Intelligence"
 volume: 123
 pages: 106332
 date: 2023-08-01
-link: "https://www.sciencedirect.com/science/article/abs/pii/S095219762300516X" 
+link: "https://doi.org/10.1016/j.engappai.2023.106332"
 ---
 
+## Problem
 
+Distracted-driving data can be high-dimensional, heterogeneous, and weakly labeled. The paper investigates whether a learned low-dimensional representation can support both useful clustering and interpretable safety analysis when spatial, temporal, and driver-praxeological signals are considered together.
 
-Although many studies have been conducted on distracted driving, the growing number of accidents on roads demands further serious attention. Most real-world distracted driving data are unlabeled and high-dimensional, making analyses complex. There is a lack of proper indices to understand the perilousness of distracted driving, making it difficult to identify roads or neighborhoods with higher risk of accidents. Previous studies focused either on spatio-temporal or praxeological factors separately, but did not consider both together. Furthermore, crisp rule extraction and interpretation are largely missing in the literature.  
+## Method
 
-To address these challenges, this study proposes a novel methodology that:
-1. Develops Schrodinger Eigenmap Neighborhood Embedding (SENE) manifold learning for dimensionality reduction.
-2. Incorporates both spatio-temporal and driver praxeological features.
-3. Provides interpretable insights into distracted driving risk.
+The proposed workflow learns a SENE representation with a siamese autoencoder and applies K-means in the learned space. The analysis combines:
 
+1. a Nevada Department of Transportation case study and four UCI benchmark datasets;
+2. clustering-quality measures including Davies–Bouldin Index (DBI) and Silhouette Index (SI);
+3. RPI and NPI indicators; and
+4. 16 crisp Traffic Safety Risk Assessment (TRSA) rules for inspecting whether clusters correspond to operationally meaningful safety patterns.
+
+## Experimentally supported results
+
+The experiments report clustering-quality improvements under the reported measures and use the TRSA rules to make the resulting groups inspectable. The contribution is a representation-learning, clustering, and interpretability workflow. It is not a 91% predictive-accuracy result and should not be read as a distraction-risk classifier.
+
+## Why it matters
+
+For safety analytics, dimensionality reduction is more useful when analysts can examine whether a cluster maps to meaningful conditions. The paper pairs quantitative clustering checks with rule-based inspection to support investigation and decision making.
+
+[Read the published paper](https://doi.org/10.1016/j.engappai.2023.106332)
