@@ -8,10 +8,6 @@ accomplishments:
   - project: data-shapley
   - project: zoox-agent-evaluation
   - project: business-analyst-agent
-  - value: "4.0/4.0"
-    label: Graduate GPA
-    attribution: Georgia Tech
-    url: /cv/#education
   - value: "2"
     label: First-author journal papers
     attribution: Decision Support Systems and Engineering Applications of Artificial Intelligence
