@@ -164,7 +164,7 @@ details p { margin: .65rem 0 .45rem; }
   .intro-copy { display: contents; }
   .intro h1 { grid-column: 1; font-size: clamp(2.03rem, 9vw, 2.7rem); text-wrap: wrap; }
   .intro-copy > p:not(.metadata), .profile-links { grid-column: 1 / -1; }
-  .portrait { grid-column: 2; grid-row: 1 / span 2; }
+  .portrait { grid-column: 2; grid-row: 1; }
   .portrait figcaption { display: none; }
   .project-grid, .home-columns, .topics ul { grid-template-columns: 1fr; }
   .home-columns { gap: 0; }

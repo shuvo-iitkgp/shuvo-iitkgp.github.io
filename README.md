@@ -1,5 +1,5 @@
 
-# A Researcher's Workbench
+# Subhajit Bag’s Portfolio
 
 My personal site for high-performance AI infrastructure, search, retrieval and memory, and applied and agentic AI. The site is built as static HTML for GitHub Pages. Page content, navigation, and CV links work without JavaScript. The Top-K Search Playground loads its Rust engine in a Web Worker when a visitor runs an experiment.
 

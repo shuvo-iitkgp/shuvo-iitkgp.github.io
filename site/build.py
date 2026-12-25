@@ -215,7 +215,7 @@ def build():
     def listing(path, title, section, **options):
         render(dict(path=path, title=title, section=section, **options), "list.html")
 
-    render(dict(path="/", title="Subhajit Bag · A Researcher’s Workbench", section="Home"), "home.html")
+    render(dict(path="/", title="Subhajit Bag", section="Home"), "home.html")
     for name in ("research", "about", "teaching"):
         page = read_markdown(SITE / f"content/{name}.md")
         page.update(path=f"/{name}/", section=page["title"], embedded_title=True)

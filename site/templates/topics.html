@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block main %}
-<header class="page-heading"><p class="metadata">A Researcher’s Workbench</p><h1>Explore by topic</h1></header>
+<header class="page-heading"><h1>Explore by topic</h1></header>
 <div class="case-list">
   {% for topic in topics %}
   <section class="case prose" id="{{ topic.id }}">
