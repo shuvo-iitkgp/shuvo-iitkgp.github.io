@@ -1,0 +1,23 @@
+name: Subhajit Bag
+url: https://shuvo-iitkgp.github.io
+email: sbag6@gatech.edu
+portrait: /images/profile.png
+cv: /files/Subhajit_Bag_Resume_oct26.pdf
+description: I'm a computer science master's student at Georgia Tech. I study how data systems can search and make sense of what AI sees.
+links:
+  - [GitHub, 'https://github.com/shuvo-iitkgp']
+  - [Google Scholar, 'https://scholar.google.com/citations?user=KSkm29gAAAAJ']
+  - [LinkedIn, 'https://www.linkedin.com/in/subhajit-bag/']
+  - [Email, 'mailto:sbag6@gatech.edu']
+timeline:
+  - [2026–present, Georgia Tech, "Master’s research in the D2I Lab"]
+  - [2026, Zoox, AI intern]
+  - [2023–2025, American Express, AI research and engineering]
+  - [2019–2023, IIT Kharagpur, Chemical Engineering and Mathematics & Computing]
+publications:
+  2025-cybersecurity-dss:
+    doi: 10.1016/j.dss.2025.114526
+    summary: I helped build a system that uses a graph of company policies and historical events to assess cybersecurity risk and explain its classifications.
+  2023-sene-distracted-driving:
+    doi: 10.1016/j.engappai.2023.106332
+    summary: I helped develop a way to analyze high-dimensional distracted-driving data by combining when and where events happen with how drivers behave.

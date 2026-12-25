@@ -1,0 +1,24 @@
+- title: Can a knowledge assistant show its work?
+  organization: Zoox
+  dates: May–August 2026
+  summary: "I evaluated a knowledge assistant for engineering workflows. People using it needed answers they could trace back to an actual document or tool response."
+  method: "I built and evaluated workflows for CAD-related questions, document retrieval, and LLM tool calls into SAP. I measured correctness and source grounding on the same 84 questions."
+  result: "Fully correct, source-grounded answers increased from 50 of 84 (59.5%) to 62 of 84 (73.8%) on that evaluation."
+  url: https://zoox.com/
+  link: About Zoox
+- title: Which examples help a model learn?
+  organization: American Express
+  dates: June 2023–July 2025
+  summary: "Large training sets are expensive to review. I worked on estimating which examples actually contribute to a model's performance, so reviewers can prioritize their time."
+  method: "I implemented a GPU-accelerated Data Shapley workflow. Data Shapley estimates the value of training examples by measuring how their inclusion changes a model's performance across different subsets."
+  result: "The CUDA workflow supported datasets with more than a million examples and reduced compute cost by 50% in the reported workload. I also built prototypes for document retrieval and automated case-study generation."
+  url: /posts/2025/10/data-shapley/
+  link: Read my Data Shapley notes
+- title: Can we diagnose a network outage faster?
+  organization: Truminds Software Systems
+  dates: May–July 2022
+  summary: "When a server tunnel drops, engineers need to know what happened. I built interpretable models and a low-latency pipeline for analyzing telemetry."
+  method: "The telemetry workflow handled more than 1 TB per day. I focused on making the server-event diagnosis useful during live troubleshooting."
+  result: "The server-event diagnosis workflow went from minutes to under two seconds."
+  url: /cv/
+  link: See my experience and CV

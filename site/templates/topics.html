@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block main %}
+<header class="page-heading"><p class="metadata">A Researcher’s Workbench</p><h1>Explore by topic</h1></header>
+<div class="case-list">
+  {% for topic in topics %}
+  <section class="case prose" id="{{ topic.id }}">
+    <h2>{{ topic.title }}</h2><p>{{ topic.description }}</p>
+    <ul>{% for label, url in topic.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

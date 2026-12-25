@@ -1,0 +1,63 @@
+
+name: Build and deploy workbench
+
+on:
+  push:
+    branches: [master, feature/personal-website-v2]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r site/requirements.txt
+          rustup toolchain install 1.85.1 --profile minimal --target wasm32-unknown-unknown
+          cargo +1.85.1 install wasm-bindgen-cli --version 0.2.100 --locked
+      - name: Test the Rust search engine
+        run: cargo +1.85.1 test --manifest-path playground/Cargo.toml
+      - name: Compile and exercise WebAssembly
+        run: |
+          cargo +1.85.1 build --manifest-path playground/Cargo.toml --release --target wasm32-unknown-unknown
+          wasm-bindgen --target web --out-dir playground/pkg --no-typescript playground/target/wasm32-unknown-unknown/release/workbench_search.wasm
+          node playground/benchmark.mjs
+      - name: Build and verify site
+        run: |
+          python site/build.py
+          test -s _site/assets/site/wasm/workbench_search_bg.wasm
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

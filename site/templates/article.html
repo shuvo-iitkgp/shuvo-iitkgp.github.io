@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block main %}
+<article class="prose">
+  {% if page.article %}
+  <p class="metadata"><a href="{{ page.parent }}">{{ page.section }}</a>{% if page.date %} / <time datetime="{{ page.date }}">{{ page.date.strftime('%b %d, %Y') }}</time>{% endif %}</p>
+  {% endif %}
+  {% if not page.embedded_title %}<h1>{{ page.title }}</h1>{% endif %}
+  {% if page.authors %}
+    <p>{{ page.authors }}</p>
+    <p>{{ page.venue }}, {{ page.date.year }}{% if page.volume %}, volume {{ page.volume }}{% endif %}{% if page.pages %}, article {{ page.pages }}{% endif %}.</p>
+    <p><a href="https://doi.org/{{ page.doi }}">DOI {{ page.doi }}</a>{% if page.link and page.link != 'https://doi.org/' + page.doi %} · <a href="{{ page.link }}">Publisher page</a>{% endif %}</p>
+    <h2>Abstract summary</h2><p>{{ page.summary }}</p>
+  {% endif %}
+  {{ page.body | safe }}
+</article>
+{% endblock %}

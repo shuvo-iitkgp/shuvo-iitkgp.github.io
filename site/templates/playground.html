@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block main %}
+<header class="page-heading">
+  <p class="metadata"><a href="/topics/#data-systems">Efficient Data Systems</a> / Rust + WebAssembly</p>
+  <h1>Top-K Search Playground</h1>
+  <p class="lead">Suppose you have a million videos and want the five that best match your search. Do you really need to score them all?</p>
+  <p>Choose how the synthetic scores are distributed and how much the search engine knows up front. Compare three ways to find the same set of results.</p>
+</header>
+<section class="panel experiment" aria-labelledby="experiment-title">
+  <div class="panel-bar"><span class="square" aria-hidden="true"></span><h2 id="experiment-title">Search experiment</h2></div>
+  <div class="experiment-body">
+    <form id="search-form" data-wasm="{{ 'true' if page.wasm_available else 'false' }}">
+      <fieldset id="controls" disabled>
+        <legend class="visually-hidden">Search settings</legend>
+        <div class="control-grid">
+          <label>Dataset size <input name="size" type="number" value="100000" min="1" max="1000000" required></label>
+          <label>Results to return (K) <input name="k" type="number" value="5" min="1" max="100" required></label>
+          <label>Random seed <input name="seed" type="number" value="42" min="0" max="4294967295" required></label>
+          <label>Score distribution <select name="distribution"><option value="0">Spread out</option><option value="1">Mostly low</option><option value="2">Many similar scores</option></select></label>
+          <label>Upper-bound tightness <select name="tightness"><option value="100">Tight</option><option value="65">Moderate</option><option value="0">Loose</option></select></label>
+          <label>Algorithm <select name="algorithm"><option value="all">Compare all three</option><option value="0">Exhaustive sort</option><option value="1">Fixed-size heap</option><option value="2">Exact pruning</option></select></label>
+        </div>
+        <button class="button" type="submit">Run experiment</button>
+      </fieldset>
+    </form>
+    <p id="run-status" class="metadata" role="status">Run the experiment to load the Rust search engine.</p>
+    <p id="fallback" hidden>WebAssembly could not load. The interactive experiment needs the Rust module and a browser that supports WebAssembly and workers. You can still step through the example below.</p>
+    <noscript><p>Enable JavaScript to run the experiment. The worked example below is available without it.</p></noscript>
+    <div id="run-results" hidden>
+      <h3>Measured work</h3>
+      <div class="results-scroll" tabindex="0" role="region" aria-label="Measured work table">
+        <table>
+          <thead><tr><th scope="col">Algorithm</th><th scope="col">Time (ms)</th><th scope="col">Candidates checked</th><th scope="col">Full scores</th><th scope="col">Safely pruned</th><th scope="col">Peak heap</th><th scope="col">Exact match</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <div id="score-bars" aria-hidden="true"></div>
+      <h3 id="rank-title">Returned results</h3>
+      <ol id="top-results" class="rankings" aria-labelledby="rank-title"></ol>
+      <p id="timing-note" class="metadata"></p>
+    </div>
+  </div>
+</section>
+<section class="prose worked-example" aria-labelledby="example-title">
+  <h2 id="example-title">When can the engine skip a score?</h2>
+  <p>You want two results. The two best scores found so far are 92 and 81. Open each candidate to see whether it needs a full score.</p>
+  <details><summary>Candidate C could score at most 74</summary><p>Skip it. Even its best possible score cannot reach 81.</p></details>
+  <details><summary>Candidate D could score at most 88</summary><p>Score it. It could take second place. If its actual score is 85, the cutoff rises to 85.</p></details>
+  <details><summary>Candidate E could score at most 85</summary><p>Score it if it could win a tie. The demo ranks tied candidates by the smaller candidate ID.</p></details>
+  <h2>What each algorithm spends time on</h2>
+  <ul>
+    <li><strong>Exhaustive sort.</strong> Compute every score and sort every candidate.</li>
+    <li><strong>Fixed-size heap.</strong> Compute every score, while keeping only the best K candidates seen so far in a priority queue. This reduces sorting work.</li>
+    <li><strong>Exact pruning.</strong> Compute a cheap, safe upper bound for each candidate once the heap is full. Skip full scoring if the candidate cannot enter the top K. Loose bounds can add work while pruning few candidates.</li>
+  </ul>
+  <details><summary>Scoring model and timing</summary><p>Each candidate has 32 nonnegative score contributions. Its dataset record stores a known per-contribution ceiling. Full scoring generates and sums all 32 contributions. A tight bound multiplies the candidate’s ceiling by 32. A loose bound moves that ceiling toward the global maximum of 255 before multiplying. The final score can never exceed either bound. All three algorithms rank by total score, then candidate ID.</p><p>Each row times one search inside a worker. The timing includes bounds, scoring, and result ordering. It excludes dataset generation, module loading, comparison with the reference answers, and page updates. Compare the operation counts first. Single-run times can change with warm-up, device load, and timer resolution.</p></details>
+</section>
+{% endblock %}

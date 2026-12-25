@@ -18,3 +18,9 @@ package-lock.json
 
 # Ignore folders related to IDEs
 .vscode/
+
+# Workbench local builds
+__pycache__/
+.venv/
+playground/pkg/
+playground/target/

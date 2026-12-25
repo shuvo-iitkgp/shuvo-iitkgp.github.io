@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block main %}
+<header class="page-heading"><h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</header>
+{% if page.section == 'Engineering' and page.path == '/engineering/' %}
+  <div class="case-list">
+  {% for project in work %}
+    <article class="prose case" id="{{ project.organization | slug }}"><p class="metadata">{{ project.organization }} / {{ project.dates }}</p><h2>{{ project.title }}</h2><p>{{ project.summary }}</p><p>{{ project.result }}</p><details><summary>How I approached it</summary><p>{{ project.method }}</p></details><p><a href="{{ project.url }}">{{ project.link }}</a></p></article>
+  {% endfor %}
+  </div>
+{% endif %}
+{% if page['items'] %}
+  {% if page.items_heading %}<h2>{{ page.items_heading }}</h2>{% endif %}
+  <ul class="entries archive">
+    {% for item in page['items'] %}
+    {% if item.date and page.section == 'Notebook' and loop.changed(item.date.year) %}<li class="archive-year" id="{{ item.date.year }}"><h2>{{ item.date.year }}</h2></li>{% endif %}
+    <li><h3><a href="{{ item.path }}">{{ item.title }}</a></h3>
+    {% if item.authors %}<p>{{ item.authors }}</p><p>{{ item.venue }} · {{ item.date.year }} · <a href="https://doi.org/{{ item.doi }}">DOI</a></p>{% endif %}
+    {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    {% if item.date and page.section == 'Notebook' %}<p><time datetime="{{ item.date }}">{{ item.date.strftime('%b %d, %Y') }}</time></p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% if page.more %}<p class="list-more">{% for label, href in page.more %}<a href="{{ href }}">{{ label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% endblock %}
