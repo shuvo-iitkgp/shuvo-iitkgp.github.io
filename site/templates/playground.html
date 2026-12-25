@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block main %}
 <header class="page-heading">
-  <p class="metadata"><a href="/topics/#data-systems">Efficient Data Systems</a> / Rust + WebAssembly</p>
+  <p class="metadata"><a href="/topics/#data-systems">{{ (topics | selectattr('id', 'equalto', 'data-systems') | first).title }}</a> / Rust + WebAssembly</p>
   <h1>Top-K Search Playground</h1>
   <p class="lead">Suppose you have a million videos and want the five that best match your search. Do you really need to score them all?</p>
   <p>Choose how the synthetic scores are distributed and how much the search engine knows up front. Compare three ways to find the same set of results.</p>

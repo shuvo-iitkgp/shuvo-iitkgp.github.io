@@ -3,7 +3,26 @@ url: https://shuvo-iitkgp.github.io
 email: sbag6@gatech.edu
 portrait: /images/profile.png
 cv: /files/Subhajit_Bag_Resume_oct26.pdf
-description: I'm a computer science master's student at Georgia Tech. I study how data systems can search and make sense of what AI sees.
+description: Georgia Tech computer science master’s student working on AI infrastructure, search and retrieval, and applied AI.
+accomplishments:
+  - value: "15×"
+    label: GPU speedup
+    attribution: Data Shapley · American Express
+    scope: CUDA vs. CPU on 10M+ observations.
+    url: /engineering/#american-express
+  - value: "24%"
+    label: Relative gain in agent accuracy
+    attribution: Agent evaluation · Zoox
+    scope: 50/84 to 62/84 fully correct, source-grounded answers.
+    url: /engineering/#zoox
+  - value: "4.0/4.0"
+    label: Graduate GPA
+    attribution: Georgia Tech
+    url: /cv/#education
+  - value: "2"
+    label: First-author journal papers
+    attribution: Decision Support Systems and Engineering Applications of Artificial Intelligence
+    url: /publications/
 links:
   - [GitHub, 'https://github.com/shuvo-iitkgp']
   - [Google Scholar, 'https://scholar.google.com/citations?user=KSkm29gAAAAJ']

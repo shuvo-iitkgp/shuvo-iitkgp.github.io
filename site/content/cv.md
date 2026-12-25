@@ -9,7 +9,7 @@ description: My academic CV, education, research, and engineering experience.
 
 ## Education
 
-- **Georgia Institute of Technology** · M.S. in Computer Science, expected May 2027. Graduate work in algorithms, computer vision, machine learning, and data systems.
+- **Georgia Institute of Technology** · M.S. in Computer Science, expected May 2027. GPA 4.0/4.0. Graduate work in algorithms, computer vision, machine learning, and data systems.
 - **IIT Kharagpur** · B.Tech. in Chemical Engineering with a minor in Mathematics and Computing, 2019–2023.
 
 ## Research and engineering

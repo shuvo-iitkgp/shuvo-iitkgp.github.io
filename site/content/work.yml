@@ -3,15 +3,15 @@
   dates: May–August 2026
   summary: "I evaluated a knowledge assistant for engineering workflows. People using it needed answers they could trace back to an actual document or tool response."
   method: "I built and evaluated workflows for CAD-related questions, document retrieval, and LLM tool calls into SAP. I measured correctness and source grounding on the same 84 questions."
-  result: "Fully correct, source-grounded answers increased from 50 of 84 (59.5%) to 62 of 84 (73.8%) on that evaluation."
+  result: "On the 84-question benchmark, fully correct, source-grounded answers rose from 50 (59.5%) to 62 (73.8%), a 24% relative improvement."
   url: https://zoox.com/
   link: About Zoox
 - title: Which examples help a model learn?
   organization: American Express
   dates: June 2023–July 2025
   summary: "Large training sets are expensive to review. I worked on estimating which examples actually contribute to a model's performance, so reviewers can prioritize their time."
-  method: "I implemented a GPU-accelerated Data Shapley workflow. Data Shapley estimates the value of training examples by measuring how their inclusion changes a model's performance across different subsets."
-  result: "The CUDA workflow supported datasets with more than a million examples and reduced compute cost by 50% in the reported workload. I also built prototypes for document retrieval and automated case-study generation."
+  method: "I implemented an approximate Data Shapley estimator for tree-based models in CUDA. Data Shapley estimates how much individual training examples contribute to model performance."
+  result: "The CUDA estimator ran 15× faster than the CPU implementation on a benchmark with more than 10 million observations. I also built prototypes for document retrieval and automated case-study generation."
   url: /posts/2025/10/data-shapley/
   link: Read my Data Shapley notes
 - title: Can we diagnose a network outage faster?

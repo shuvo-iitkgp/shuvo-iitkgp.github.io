@@ -1,21 +1,21 @@
 - id: data-systems
-  title: Efficient Data Systems
-  description: I study how systems can do less work and still answer a question correctly.
+  title: High-Performance AI Infrastructure
+  description: I work on GPU acceleration and query optimization to reduce the cost of data and AI workloads.
   links:
     - [WayPoint query processing and optimization, /research/]
     - [Compare three exact top-K algorithms, /playground/]
     - [CUDA-accelerated data valuation, /engineering/#american-express]
     - [Estimating the value of training examples, /posts/2025/10/data-shapley/]
 - id: retrieval
-  title: Intelligent Search and Retrieval
-  description: I build systems that find useful evidence in videos, documents, and other data that are hard to search directly.
+  title: Search, Retrieval & Memory
+  description: I build ways to find evidence in videos and documents, and I’m interested in how AI systems can store and retrieve what they need later.
   links:
     - [Find moments in video by describing them, /research/]
     - [See how ranking work changes with different data, /playground/]
     - [Knowledge retrieval for engineering workflows, /engineering/#zoox]
 - id: reliable-ai
-  title: Reliable AI Systems
-  description: I measure when AI systems succeed, where they fail, and whether people can check the evidence behind their outputs.
+  title: Applied & Agentic AI
+  description: I build and evaluate AI applications that retrieve evidence, call tools, and answer questions people can verify.
   links:
     - [Evaluating a knowledge assistant, /engineering/#zoox]
     - [Factuality verification for educational AI, /hackathons/data4good_2025/]
