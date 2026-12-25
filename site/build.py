@@ -159,7 +159,9 @@ def build():
             path.unlink()
         else:
             shutil.rmtree(path)
-    for folder in ("images", "files", "talkmap"):
+    shutil.copytree(ROOT / "images", OUTPUT / "images",
+                    ignore=shutil.ignore_patterns("waypoint-red-car-topk.png", "waypoint-center-crop-loss.png"))
+    for folder in ("files", "talkmap"):
         shutil.copytree(ROOT / folder, OUTPUT / folder)
     shutil.copytree(SITE / "static", OUTPUT, dirs_exist_ok=True)
     wasm = ROOT / "playground" / "pkg"
@@ -170,6 +172,11 @@ def build():
 
     profile = yaml.safe_load((SITE / "content/profile.yml").read_text(encoding="utf-8"))
     work = yaml.safe_load((SITE / "content/work.yml").read_text(encoding="utf-8"))
+    for project in work:
+        project.setdefault("path", f"/engineering/{project['id']}/")
+    work_by_id = {project["id"]: project for project in work}
+    featured_work = [project for project in work if project.get("featured")]
+    additional_work = [project for project in work if not project.get("featured")]
     topics = yaml.safe_load((SITE / "content/topics.yml").read_text(encoding="utf-8"))
     posts = read_collection("_posts", "/notebook/", "Notebook")
     publications = read_collection("_publications", "/publications/", "Publications")
@@ -178,7 +185,8 @@ def build():
     for paper in publications:
         paper.update(profile["publications"][paper["key"]])
 
-    context = dict(profile=profile, work=work, topics=topics, posts=posts,
+    context = dict(profile=profile, work_by_id=work_by_id, featured_work=featured_work,
+                   additional_work=additional_work, topics=topics, posts=posts,
                    publications=publications, navigation=NAVIGATION)
     routes = {}
     aliases = {
@@ -197,12 +205,12 @@ def build():
         "/talks/": "/research/", "/talkmap.html": "/research/",
     }
 
-    def render(page, template):
+    def render(page, template, **page_context):
         path = page["path"]
         if path in routes or path in aliases:
             raise ValueError(f"Duplicate route: {path}")
         routes[path] = page
-        write_page(path, env.get_template(template).render(page=page, **context))
+        write_page(path, env.get_template(template).render(page=page, **context, **page_context))
 
     def listing(path, title, section, **options):
         render(dict(path=path, title=title, section=section, **options), "list.html")
@@ -216,15 +224,23 @@ def build():
     render(dict(path="/topics/", title="Explore by topic"), "topics.html")
     render(dict(path="/playground/", title="Top-K Search Playground", section="Playground", wasm_available=wasm_available,
                 description="Compare three exact search algorithms using real measurements from a Rust and WebAssembly demo."), "playground.html")
+    project_paths = {project["path"] for project in projects}
+    work_paths = {project["path"] for project in work}
+    other_projects = [project for project in projects if project["path"] not in work_paths]
     listing("/engineering/", "Engineering", "Engineering",
-            intro="I build systems that make it easier to search, evaluate, and learn from data.",
-            items=projects[:], items_heading="Other projects",
-            more=[("Hackathons", "/hackathons/"), ("CV", "/cv/")])
+            intro="I build and evaluate infrastructure, retrieval systems, and AI agents.",
+            show_work=True, show_additional_work=True, items=other_projects,
+            items_heading="Other projects", more=[("Hackathons", "/hackathons/"), ("CV", "/cv/")])
+    for project in work:
+        if project["path"] not in project_paths:
+            render(dict(path=project["path"], title=project["title"], section="Engineering",
+                        description=project["contribution"]), "project-detail.html", project=project)
     listing("/publications/", "Publications", "Publications", items=publications)
     listing("/notebook/", "Notebook", "Notebook",
             intro="My notes on research papers, machine learning, and engineering experiments.",
             items=posts, more=[("Browse by topic", "/topics/"), ("Atom feed", "/feed.xml")])
-    listing("/portfolio/", "Projects", "Engineering", items=projects, more=[("Engineering work", "/engineering/")])
+    listing("/portfolio/", "Projects", "Engineering", show_work=True, items=other_projects,
+            items_heading="Other projects", more=[("All engineering work", "/engineering/")])
     listing("/hackathons/", "Hackathons", "Engineering", items=hackathons)
     for item in posts + publications + projects + hackathons:
         render(item, "article.html")
@@ -232,8 +248,8 @@ def build():
             aliases[old_path] = item["path"]
 
     cv = read_markdown(SITE / "content/cv.md")
-    cv.update(path="/cv/", embedded_title=True)
-    render(cv, "article.html")
+    cv.update(path="/cv/", section="CV")
+    render(cv, "cv.html")
     terms = read_markdown(ROOT / "_pages/terms.md")
     terms.update(path=terms["permalink"], noindex=True)
     terms["body"] = re.sub(r"\{%.*?%\}", "", terms["body"], flags=re.DOTALL)

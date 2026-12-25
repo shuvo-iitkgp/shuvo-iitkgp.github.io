@@ -1,15 +1,24 @@
 {% extends 'base.html' %}
 {% block main %}
 <header class="page-heading"><h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</header>
-{% if page.section == 'Engineering' and page.path == '/engineering/' %}
-  <div class="case-list">
-  {% for project in work %}
-    <article class="prose case" id="{{ project.organization | slug }}"><p class="metadata">{{ project.organization }} / {{ project.dates }}</p><h2>{{ project.title }}</h2><p>{{ project.summary }}</p><p>{{ project.result }}</p><details><summary>How I approached it</summary><p>{{ project.method }}</p></details><p><a href="{{ project.url }}">{{ project.link }}</a></p></article>
-  {% endfor %}
-  </div>
+{% if page.show_work %}
+  <section aria-labelledby="featured-work-title">
+    <h2 id="featured-work-title">Featured projects</h2>
+    <div class="project-grid">
+      {% for project in featured_work %}{% include 'project-card.html' %}{% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% if page.show_additional_work %}
+  <section class="home-section" aria-labelledby="additional-work-title">
+    <h2 id="additional-work-title">Additional projects</h2>
+    <div class="project-grid">
+      {% for project in additional_work %}{% include 'project-card.html' %}{% endfor %}
+    </div>
+  </section>
 {% endif %}
 {% if page['items'] %}
-  {% if page.items_heading %}<h2>{{ page.items_heading }}</h2>{% endif %}
+  {% if page.items_heading %}<h2 class="home-section">{{ page.items_heading }}</h2>{% endif %}
   <ul class="entries archive">
     {% for item in page['items'] %}
     {% if item.date and page.section == 'Notebook' and loop.changed(item.date.year) %}<li class="archive-year" id="{{ item.date.year }}"><h2>{{ item.date.year }}</h2></li>{% endif %}

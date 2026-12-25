@@ -4,7 +4,7 @@
   links:
     - [WayPoint query processing and optimization, /research/]
     - [Compare three exact top-K algorithms, /playground/]
-    - [CUDA-accelerated data valuation, /engineering/#american-express]
+    - [CUDA-accelerated data valuation, /engineering/data-shapley/]
     - [Estimating the value of training examples, /posts/2025/10/data-shapley/]
 - id: retrieval
   title: Search, Retrieval & Memory
@@ -12,12 +12,13 @@
   links:
     - [Find moments in video by describing them, /research/]
     - [See how ranking work changes with different data, /playground/]
-    - [Knowledge retrieval for engineering workflows, /engineering/#zoox]
+    - [Search and ranking for a marketplace, /engineering/marketplace-search/]
 - id: reliable-ai
   title: Applied & Agentic AI
   description: I build and evaluate AI applications that retrieve evidence, call tools, and answer questions people can verify.
   links:
-    - [Evaluating a knowledge assistant, /engineering/#zoox]
+    - [Evaluating an enterprise knowledge agent, /engineering/zoox-agent-evaluation/]
+    - [Automating case-study reporting, /engineering/business-analyst-agent/]
     - [Factuality verification for educational AI, /hackathons/data4good_2025/]
     - [What I validate before calling video retrieval reliable, /posts/2026/10/auditable-video-retrieval/]
     - [Published work on explainable risk assessment, /publications/2025-cybersecurity-dss/]

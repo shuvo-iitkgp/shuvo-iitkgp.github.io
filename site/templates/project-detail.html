@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+{% block main %}
+<article class="prose project-detail">
+  <p class="metadata"><a href="/engineering/">Engineering</a> / {{ project.organization }}</p>
+  <h1>{{ project.title }}</h1>
+  <p class="metadata">{{ project.role }} · {{ project.dates }}</p>
+  {% include 'project-tags.html' %}
+  <p class="lead">{{ project.contribution }}</p>
+  <h2>Engineering work</h2>
+  <p>{{ project.detail }}</p>
+  {% if project.result %}
+  <h2 id="result">Result</h2>
+  <p class="project-result"><strong>{{ project.result.value }} {{ project.result.label }}</strong><span>{{ project.result.scope }}</span></p>
+  {% if project.measurement %}<p>{{ project.measurement }}</p>{% endif %}
+  {% endif %}
+  {% if project.links %}
+  <ul>{% for label, href in project.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  {% endif %}
+</article>
+{% endblock %}

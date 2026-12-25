@@ -20,7 +20,7 @@
   {% if page.path == "/playground/" %}<link rel="stylesheet" href="/assets/site/playground.css">{% endif %}
   {% if page.section == 'Notebook' %}<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Notebook · {{ profile.name }}">{% endif %}
 </head>
-<body>
+<body{% if page.path == "/cv/" %} class="cv-page"{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">

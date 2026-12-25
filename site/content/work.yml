@@ -1,24 +1,109 @@
-- title: Can a knowledge assistant show its work?
-  organization: Zoox
-  dates: May–August 2026
-  summary: "I evaluated a knowledge assistant for engineering workflows. People using it needed answers they could trace back to an actual document or tool response."
-  method: "I built and evaluated workflows for CAD-related questions, document retrieval, and LLM tool calls into SAP. I measured correctness and source grounding on the same 84 questions."
-  result: "On the 84-question benchmark, fully correct, source-grounded answers rose from 50 (59.5%) to 62 (73.8%), a 24% relative improvement."
-  url: https://zoox.com/
-  link: About Zoox
-- title: Which examples help a model learn?
+
+- id: data-shapley
+  featured: true
+  legacy_anchor: american-express
+  title: CUDA-Accelerated Data Shapley
   organization: American Express
-  dates: June 2023–July 2025
-  summary: "Large training sets are expensive to review. I worked on estimating which examples actually contribute to a model's performance, so reviewers can prioritize their time."
-  method: "I implemented an approximate Data Shapley estimator for tree-based models in CUDA. Data Shapley estimates how much individual training examples contribute to model performance."
-  result: "The CUDA estimator ran 15× faster than the CPU implementation on a benchmark with more than 10 million observations. I also built prototypes for document retrieval and automated case-study generation."
-  url: /posts/2025/10/data-shapley/
-  link: Read my Data Shapley notes
-- title: Can we diagnose a network outage faster?
-  organization: Truminds Software Systems
-  dates: May–July 2022
-  summary: "When a server tunnel drops, engineers need to know what happened. I built interpretable models and a low-latency pipeline for analyzing telemetry."
-  method: "The telemetry workflow handled more than 1 TB per day. I focused on making the server-event diagnosis useful during live troubleshooting."
-  result: "The server-event diagnosis workflow went from minutes to under two seconds."
-  url: /cv/
-  link: See my experience and CV
+  role: Analyst, AI Labs
+  dates: June 2023 to July 2025
+  tags: [CUDA, GPU optimization, Data valuation, Tree models]
+  contribution: I implemented a CUDA estimator that approximates how much individual training examples contribute to tree-model performance.
+  result:
+    value: "15×"
+    label: GPU speedup
+    scope: Measured against the CPU implementation on more than 10 million observations.
+  detail: The problem was to estimate training-data value at a scale where exact Data Shapley is costly. I used a tree-based similarity measure to prioritize nearby training examples and optimized the CUDA implementation with batching, contiguous storage, and fewer transfers between the CPU and GPU.
+  measurement: The October 2026 CV reports a 50% compute-cost reduction on a 1M+ sample workload. The headline here measures CPU-relative runtime for the estimator on 10M+ observations.
+  links:
+    - [Read my Data Shapley notes, /posts/2025/10/data-shapley/]
+
+- id: waypoint
+  featured: true
+  path: /portfolio/video-querying/
+  title: "WayPoint: Multimodal Video Query Engine"
+  organization: Georgia Tech
+  role: Graduate Researcher, D2I Lab
+  dates: August 2026 to present
+  tags: [Video retrieval, Multimodal search, Query processing, Temporal reasoning]
+  contribution: I work on query processing for finding moments in video that match event sequences, such as a car stopping, starting, and accelerating.
+
+- id: zoox-agent-evaluation
+  featured: true
+  legacy_anchor: zoox
+  title: Source-Grounded AI Agent Evaluation
+  organization: Zoox
+  role: Agentic AI Intern
+  dates: May to August 2026
+  tags: [Agent evaluation, Retrieval, Grounding, Regression testing]
+  contribution: I built an 84-question benchmark to test whether an enterprise knowledge agent answered correctly and cited evidence that supported its response.
+  result:
+    value: "+24%"
+    label: relative gain in agent accuracy
+    scope: "Fully correct, source-grounded answers rose from 50/84 (59.5%) to 62/84 (73.8%) on the same benchmark."
+  detail: I analyzed failures, built Python ingestion and validation for Confluence documentation, and added regression tests. I also compared fine-tuning configurations for answer quality and GPU memory use.
+  measurement: The 24% relative gain reflects failure analysis and iteration across the evaluated workflow. The available benchmark records do not identify the contribution of individual pipeline changes.
+
+- id: business-analyst-agent
+  featured: true
+  title: LLM-Powered Business Analyst Agent
+  organization: American Express
+  role: Analyst, AI Labs
+  dates: June 2023 to July 2025
+  tags: [Retrieval-augmented generation, LLM workflows, Report generation]
+  contribution: I built a retrieval-augmented assistant that synthesized enterprise data into reports analysts could use for case studies.
+  result:
+    value: "<20 min"
+    label: case-study turnaround
+    scope: Compared with roughly one week in the documented analyst workflow.
+  detail: The assistant used retrieval to gather material relevant to a business question and a sequence of LLM steps to synthesize it into an analyst-ready report. The measured turnaround concerns the case-study workflow.
+
+- id: truminds-network-diagnosis
+  featured: true
+  legacy_anchor: truminds-software-systems
+  title: Real-Time Network Diagnosis Engine
+  organization: Truminds
+  role: Software Engineering Intern
+  dates: May to July 2022
+  tags: [Telemetry pipelines, Network diagnostics, ML inference, Kubernetes]
+  contribution: I built telemetry processing and containerized ML inference services that helped investigate network tunnel-down events.
+  result:
+    value: "<2 s"
+    label: reported diagnosis time
+    scope: Diagnosis previously took minutes. The team’s telemetry pipeline processed more than 1 TB per day.
+  detail: My work covered processing network logs and serving low-latency inference for diagnosis. The daily volume describes the telemetry pipeline's workload.
+  measurement: The available project records describe a diagnosis time. They do not specify the timing boundaries needed to classify it as end-to-end latency or inference-stage latency.
+
+- id: govllm
+  title: "GovLLM: Model Governance Assistant"
+  organization: American Express
+  role: Analyst, AI Labs
+  dates: June 2023 to July 2025
+  tags: [Retrieval-augmented generation, LLaMA, Model governance]
+  contribution: I scoped the project, mentored an intern, and helped deliver a retrieval assistant for modeling teams' governance questions.
+  result:
+    value: "1,200+"
+    label: model documents and policies indexed
+    scope: Corpus used for governance question answering.
+  detail: The system retrieved relevant model documentation and governance policies to give modelers a starting point for questions about internal standards.
+
+- id: sql-copilot
+  title: LLM-Assisted SQL Analytics Copilot
+  organization: Independent project
+  role: Developer
+  dates: November to December 2025
+  tags: [Text-to-SQL, Schema-aware generation, Query validation, Read-only execution]
+  contribution: I built a schema-aware copilot that translates natural-language questions into SQL and validates queries before read-only execution.
+  detail: I implemented a retry loop that uses execution errors to revise failed queries. The public implementation includes a held-out evaluation workflow.
+  links:
+    - [View the SQL Copilot code, 'https://github.com/shuvo-iitkgp/data-query-copilot']
+
+- id: marketplace-search
+  title: Marketplace Search and Ranking
+  organization: Independent project
+  role: Developer
+  dates: 2026
+  tags: [Retrieval, Ranking evaluation, Parquet, Temporal splits]
+  contribution: I built the ingestion and offline evaluation pipeline for a marketplace search and personalization prototype.
+  detail: The public implementation converts review data into Parquet, splits interactions by time, and evaluates retrieval quality, latency, and index memory. It uses product reviews as a proxy for marketplace interactions.
+  links:
+    - [View the marketplace evaluation code, 'https://github.com/shuvo-iitkgp/marketplace-retrieval-ranking']

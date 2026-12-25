@@ -1,0 +1,10 @@
+
+<article class="project-card" aria-labelledby="project-{{ project.id }}-title"{% if project.legacy_anchor %} id="{{ project.legacy_anchor }}"{% endif %}>
+  <p class="metadata">{{ project.organization }} · {{ project.role }}<br>{{ project.dates }}</p>
+  <h3 id="project-{{ project.id }}-title"><a href="{{ project.path }}">{{ project.title }}</a></h3>
+  {% include 'project-tags.html' %}
+  <p>{{ project.contribution }}</p>
+  {% if project.result %}
+  <p class="project-result"><a href="{{ project.path }}#result">{{ project.result.value }} {{ project.result.label }}</a><span>{{ project.result.scope }}</span></p>
+  {% endif %}
+</article>

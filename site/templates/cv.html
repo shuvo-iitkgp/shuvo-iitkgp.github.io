@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+{% block main %}
+<article class="prose cv-document">
+  <p class="metadata">Curriculum vitae</p>
+  <h1>{{ profile.name }}</h1>
+  <p class="cv-contact"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a> · <a href="{{ profile.url }}">Portfolio</a></p>
+  <p class="cv-actions"><a class="button" href="{{ profile.cv }}" download>Download current CV (PDF)</a></p>
+  {{ page.body | safe }}
+  <section aria-labelledby="cv-projects">
+    <h2 id="cv-projects">Selected projects</h2>
+    <ul class="cv-projects">
+      {% for project in featured_work %}
+      <li>
+        <strong><a href="{{ project.path }}">{{ project.title }}</a></strong>
+        {% if project.result %}<span>{{ project.result.value }} {{ project.result.label }}. {{ project.result.scope }}</span>{% else %}{{ project.contribution }}{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section aria-labelledby="cv-publications">
+    <h2 id="cv-publications">First-author journal publications</h2>
+    <ul>
+      {% for paper in publications %}
+      <li><a href="{{ paper.path }}">{{ paper.title }}</a>. {{ paper.venue }}, {{ paper.date.year }}.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <aside class="cv-archive">
+    <p>The October 2026 CV reports a 50% compute-cost reduction on more than one million Data Shapley samples. The current CV reports the estimator’s 15× runtime speedup relative to CPU on more than 10 million observations. <a href="/files/Subhajit_Bag_Resume_oct26.pdf">October 2026 CV (archived PDF)</a></p>
+  </aside>
+</article>
+{% endblock %}

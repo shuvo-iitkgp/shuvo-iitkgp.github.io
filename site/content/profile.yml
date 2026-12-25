@@ -2,19 +2,12 @@ name: Subhajit Bag
 url: https://shuvo-iitkgp.github.io
 email: sbag6@gatech.edu
 portrait: /images/profile.png
-cv: /files/Subhajit_Bag_Resume_oct26.pdf
+cv: /files/Subhajit_Bag_CV.pdf
 description: Georgia Tech computer science master’s student working on AI infrastructure, search and retrieval, and applied AI.
 accomplishments:
-  - value: "15×"
-    label: GPU speedup
-    attribution: Data Shapley · American Express
-    scope: CUDA vs. CPU on 10M+ observations.
-    url: /engineering/#american-express
-  - value: "24%"
-    label: Relative gain in agent accuracy
-    attribution: Agent evaluation · Zoox
-    scope: 50/84 to 62/84 fully correct, source-grounded answers.
-    url: /engineering/#zoox
+  - project: data-shapley
+  - project: zoox-agent-evaluation
+  - project: business-analyst-agent
   - value: "4.0/4.0"
     label: Graduate GPA
     attribution: Georgia Tech
