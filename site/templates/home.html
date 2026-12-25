@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <p class="metadata">A Researcher’s Workbench</p>
+    <h1 id="intro-title">Hi, I’m Subhajit.</h1>
+    <p class="lead positioning">Building efficient data systems, intelligent retrieval engines, and reliable AI applications.</p>
+    <p>I’m a computer science master’s student at Georgia Tech. I study how data systems can search and make sense of what AI sees.</p>
+    <p>Before Georgia Tech, I built AI systems at Zoox and American Express. I studied Chemical Engineering with a minor in Mathematics and Computing at IIT Kharagpur. I enjoy learning, research, and teaching.</p>
+    <ul class="profile-links" aria-label="Profiles and contact">
+      <li><a href="{{ profile.cv }}" download>CV (PDF) <span aria-hidden="true">↓</span></a></li>
+      {% for label, url in profile.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  <figure class="portrait"><img src="{{ profile.portrait }}" alt="Subhajit Bag" width="700" height="700" fetchpriority="high"><figcaption>Subhajit Bag</figcaption></figure>
+</section>
+<section class="current panel" aria-labelledby="current-title">
+  <div class="panel-bar"><span class="square" aria-hidden="true"></span> Current research <span class="panel-side">D2I Lab</span></div>
+  <div class="current-body">
+    <div>
+      <h2 id="current-title">Finding moments in video</h2>
+      <p>Imagine searching hours of footage for a car that stops, starts moving, and speeds up. I’m working on how a computer can find the right clip and show the moments that support its answer.</p>
+      <a class="text-link" href="/research/">Read about WayPoint <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="frames" aria-label="Example sequence in a video query">
+      <li><i aria-hidden="true"></i><span>Stops</span></li>
+      <li><i aria-hidden="true"></i><span>Starts moving</span></li>
+      <li><i aria-hidden="true"></i><span>Speeds up</span></li>
+    </ol>
+  </div>
+</section>
+<section class="topics" aria-labelledby="topics-title">
+  <h2 id="topics-title">Explore by topic</h2>
+  <ul>{% for topic in topics %}<li><a href="/topics/#{{ topic.id }}">{{ topic.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+</section>
+<section class="home-section" aria-labelledby="projects-title">
+  <div class="section-head"><h2 id="projects-title">Selected engineering work</h2><a class="text-link" href="/engineering/">All engineering work <span aria-hidden="true">↗</span></a></div>
+  <div class="project-grid">
+    {% for project in work[:2] %}
+    <article class="project"><p class="metadata">{{ project.organization }} / {{ project.dates }}</p><h3><a href="/engineering/#{{ project.organization | slug }}">{{ project.title }}</a></h3><p>{{ project.summary }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+<section class="playground-callout panel" aria-labelledby="playground-title">
+  <div class="panel-bar"><span class="square" aria-hidden="true"></span> Systems playground <span class="panel-side">Rust / WebAssembly</span></div>
+  <div><h2 id="playground-title">Find the best five</h2><p>How much work can a search engine skip and still get the same answers? Run three algorithms on the same data and compare what each one does.</p><a class="button" href="/playground/">Open Top-K Search</a></div>
+</section>
+<div class="home-columns">
+  <section class="home-section" aria-labelledby="papers-title">
+    <div class="section-head"><h2 id="papers-title">Publications</h2><a class="text-link" href="/publications/">All papers <span aria-hidden="true">↗</span></a></div>
+    <ul class="entries">{% for paper in publications %}<li><h3><a href="{{ paper.path }}">{{ paper.title }}</a></h3><p>{{ paper.date.year }} · {{ paper.venue }}</p></li>{% endfor %}</ul>
+  </section>
+  <section class="home-section" aria-labelledby="notebook-title">
+    <div class="section-head"><h2 id="notebook-title">Recent writing</h2><a class="text-link" href="/notebook/">Notebook <span aria-hidden="true">↗</span></a></div>
+    <ul class="entries">{% for post in posts[:3] %}<li><h3><a href="{{ post.path }}">{{ post.title }}</a></h3><p><time datetime="{{ post.date }}">{{ post.date.strftime('%b %d, %Y') }}</time></p></li>{% endfor %}</ul>
+  </section>
+</div>
+<section class="home-section" aria-labelledby="timeline-title">
+  <div class="section-head"><h2 id="timeline-title">Where I’ve worked and studied</h2><a class="text-link" href="/about/">More about me <span aria-hidden="true">↗</span></a></div>
+  <ol class="timeline">{% for dates, place, role in profile.timeline %}<li><span class="metadata">{{ dates }}</span><strong>{{ place }}</strong><span>{{ role }}</span></li>{% endfor %}</ol>
+</section>
+{% endblock %}

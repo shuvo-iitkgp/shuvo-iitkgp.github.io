@@ -1,0 +1,23 @@
+- id: data-systems
+  title: Efficient Data Systems
+  description: I study how systems can do less work and still answer a question correctly.
+  links:
+    - [WayPoint query processing and optimization, /research/]
+    - [Compare three exact top-K algorithms, /playground/]
+    - [CUDA-accelerated data valuation, /engineering/#american-express]
+    - [Estimating the value of training examples, /posts/2025/10/data-shapley/]
+- id: retrieval
+  title: Intelligent Search and Retrieval
+  description: I build systems that find useful evidence in videos, documents, and other data that are hard to search directly.
+  links:
+    - [Find moments in video by describing them, /research/]
+    - [See how ranking work changes with different data, /playground/]
+    - [Knowledge retrieval for engineering workflows, /engineering/#zoox]
+- id: reliable-ai
+  title: Reliable AI Systems
+  description: I measure when AI systems succeed, where they fail, and whether people can check the evidence behind their outputs.
+  links:
+    - [Evaluating a knowledge assistant, /engineering/#zoox]
+    - [Factuality verification for educational AI, /hackathons/data4good_2025/]
+    - [What I validate before calling video retrieval reliable, /posts/2026/10/auditable-video-retrieval/]
+    - [Published work on explainable risk assessment, /publications/2025-cybersecurity-dss/]

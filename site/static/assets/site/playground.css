@@ -1,0 +1,25 @@
+
+.experiment { margin-bottom: 2.5rem; }
+.experiment h2 { color: inherit; font: inherit; margin: 0; }
+.experiment-body { padding: clamp(.9rem, 3vw, 1.65rem); }
+.experiment fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.control-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem 1.1rem; }
+.control-grid label { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; font-size: .91rem; }
+.control-grid input, .control-grid select { width: 100%; min-height: 44px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 0; padding: .35rem .55rem; font: inherit; }
+.experiment button { margin-block: 1rem; }
+.experiment button:disabled { opacity: .65; cursor: progress; }
+#fallback { max-width: 68ch; padding: .7rem; background: var(--mint); border: 1px solid var(--rule); }
+.results-scroll { overflow-x: auto; margin-bottom: 1rem; }
+.results-scroll table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+.results-scroll th, .results-scroll td { border-bottom: 1px solid var(--rule); padding: .55rem .4rem; text-align: left; }
+.results-scroll td { font-family: var(--mono); }
+.results-scroll thead { background: var(--mint); vertical-align: bottom; }
+.score-bar { display: grid; grid-template-columns: minmax(8.5rem, 13rem) minmax(0, 1fr); gap: .65rem; align-items: center; margin: .6rem 0; font: 600 .72rem/1.4 var(--mono); }
+.score-track { height: .8rem; background: var(--grid); border: 1px solid var(--rule); }
+.score-fill { height: 100%; background: var(--link); transform-origin: left; animation: reveal-score-work .45s ease-out; }
+@keyframes reveal-score-work { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rankings { font: 500 .85rem/1.65 var(--mono); padding-left: 1.6rem; columns: 2 14rem; }
+#rank-title { margin-top: 1.35rem; }
+@media (max-width: 850px) { .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 425px) { .control-grid { grid-template-columns: 1fr; } }

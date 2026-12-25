@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}{% if page.path != '/' %} · {{ profile.name }}{% endif %}</title>
+  <meta name="description" content="{{ page.description or profile.description }}">
+  <link rel="canonical" href="{{ profile.url }}{{ page.path }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:type" content="{{ 'article' if page.article else 'website' }}">
+  <meta property="og:site_name" content="{{ profile.name }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description or profile.description }}">
+  <meta property="og:url" content="{{ profile.url }}{{ page.path }}">
+  <meta property="og:image" content="{{ profile.url }}{{ profile.portrait }}">
+  <meta property="og:image:alt" content="Portrait of {{ profile.name }}">
+  <meta name="theme-color" content="#14352e">
+  <link rel="icon" type="image/svg+xml" href="/assets/site/mark.svg">
+  <link rel="stylesheet" href="/assets/site/site.css">
+  {% if page.path == "/playground/" %}<link rel="stylesheet" href="/assets/site/playground.css">{% endif %}
+  {% if page.section == 'Notebook' %}<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Notebook · {{ profile.name }}">{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><img src="/assets/site/mark.svg" width="34" height="34" alt=""> <span>{{ profile.name }}</span></a>
+      <a class="utility" href="{{ profile.cv }}" download>CV <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="rail" aria-label="Main navigation">
+      {% for name, href in navigation %}
+      <a href="{{ href }}"{% if page.path == href %} aria-current="page"{% elif page.section == name %} aria-current="location"{% endif %}><span class="nav-glyph" aria-hidden="true"></span>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <main id="main" tabindex="-1" class="{{ 'home' if page.path == '/' else 'page' }}">
+      {% block main %}{% endblock %}
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div><span>{{ profile.name }} · Atlanta, GA</span><a href="mailto:{{ profile.email }}">Email</a><a href="/sitemap/">Sitemap</a><a href="https://github.com/shuvo-iitkgp/shuvo-iitkgp.github.io">Site source</a></div>
+  </footer>
+  {% if page.path == '/playground/' %}<script type="module" src="/assets/site/playground-ui.js"></script>{% endif %}
+</body>
+</html>
